@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Guider</title>
+    <meta
+      name="description"
+      content="Student Guider is a gated student portal with login and signup flows, classes, homework, email tracking, and an installable app version."
+    />
+    <meta name="theme-color" content="#0f6d62" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Student Guider" />
+    <link rel="canonical" href="https://classguider.com/" />
+    <meta property="og:title" content="Student Guider" />
+    <meta
+      property="og:description"
+      content="Student Guider is a student portal for classes, homework, email tracking, and library access."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://classguider.com/" />
+    <meta property="og:site_name" content="Student Guider" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Student Guider" />
+    <meta
+      name="twitter:description"
+      content="Student Guider is a student portal for classes, homework, email tracking, and library access."
+    />
+    <link rel="manifest" href="manifest.webmanifest?v=20250214zz-shellrefresh" />
+    <link rel="icon" href="studentway-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="studentway-maskable.svg" />
+    <link rel="stylesheet" href="styles.css?v=20250214zz-shellrefresh" />
+  </head>
+  <body class="auth-locked">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Student Guider home">
+          <span class="brand-mark">SG</span>
+          <span class="brand-text">Student Guider</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#classes" data-protected-link>Classes</a>
+          <a href="#homework" data-protected-link>Homework</a>
+          <a href="#emails" data-protected-link>Emails</a>
+          <a href="#library" data-protected-link>Library</a>
+        </nav>
+
+        <div class="header-actions">
+          <p class="header-session" data-session-text>Not signed in</p>
+          <button class="button button-quiet" type="button" data-auth-trigger>
+            Log In
+          </button>
+          <button
+            class="button button-secondary is-hidden"
+            type="button"
+            data-auth-signout
+          >
+            Sign Out
+          </button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Members-Only Class Portal</p>
+            <h1>Log in, open in-school classes from your email, and track homework in one place.</h1>
+            <p class="hero-text">
+              Connect your in-school Gmail to load classes first, then add a
+              special class link only when you need one. The same Student
+              Guider can also be installed as an app from inside the
+              workspace.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button" href="#auth">Log In or Sign Up</a>
+              <button class="button button-secondary" type="button" data-install-app>
+                Download App
+              </button>
+              <a class="button button-secondary" href="#classes">
+                Open Classes
+              </a>
+            </div>
+            <p class="auth-message" data-install-message aria-live="polite">
+              No download is required to open Student Guider. You can install it from this page if your browser supports it.
+            </p>
+
+            <dl class="hero-stats">
+              <div>
+                <dt>1</dt>
+                <dd>Gmail path</dd>
+              </div>
+              <div>
+                <dt>0</dt>
+                <dd data-hero-class-count>Starter classes left</dd>
+              </div>
+              <div>
+                <dt>1</dt>
+                <dd>Installable app</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-panel">
+            <div class="glass-card">
+              <div class="glass-topline">
+                <span>Access status</span>
+                <span data-auth-summary>Locked until login</span>
+              </div>
+
+              <article class="feature-card">
+                <div class="feature-copy">
+                  <p class="feature-label">Your Portal</p>
+                  <h2>In-school Gmail access</h2>
+                  <p>
+                    Add the Gmail or email you use for school classes. Student
+                    Guider now runs on a single in-school class track.
+                  </p>
+                </div>
+
+                <div class="feature-meta">
+                  <span data-auth-track>Connect your in-school Gmail</span>
+                  <span data-auth-mode-label>Log in or sign up</span>
+                </div>
+              </article>
+
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <span>In-School Gmail</span>
+                  <strong>Campus classes</strong>
+                </div>
+                <div class="mini-card">
+                  <span>Automatic loading</span>
+                  <strong>School schedule first</strong>
+                </div>
+                <div class="mini-card">
+                  <span>Student Guider</span>
+                  <strong>Your own classes only</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section auth-section" id="auth">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Access</p>
+              <h2>Choose how you want to sign in.</h2>
+            </div>
+            <p class="section-note">
+              Front-end demo access gate with a single school email field.
+            </p>
+          </div>
+
+          <div class="auth-layout">
+            <article class="auth-card">
+              <div
+                class="segmented-control auth-mode-control"
+                role="tablist"
+                aria-label="Authentication mode"
+              >
+                <button
+                  class="auth-mode is-active"
+                  data-mode="login"
+                  role="tab"
+                  aria-selected="true"
+                  type="button"
+                >
+                  Log In
+                </button>
+                <button
+                  class="auth-mode"
+                  data-mode="signup"
+                  role="tab"
+                  aria-selected="false"
+                  type="button"
+                >
+                  Sign Up
+                </button>
+              </div>
+
+              <form class="auth-form" id="auth-form">
+                <label class="field" data-name-field hidden>
+                  <span>Name (Optional)</span>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    placeholder="Student name"
+                    autocomplete="name"
+                  />
+                </label>
+
+                <label class="field">
+                  <span>In-School Gmail</span>
+                  <input
+                    id="school-email"
+                    name="schoolEmail"
+                    type="email"
+                    placeholder="school@gmail.com"
+                    autocomplete="email"
+                  />
+                </label>
+
+                <div class="form-grid is-hidden" aria-hidden="true">
+                  <label class="field">
+                    <span>In-School Teacher Email (Optional)</span>
+                    <input
+                      id="school-teacher-email"
+                      name="schoolTeacherEmail"
+                      type="email"
+                      placeholder="teacher@school.org"
+                      autocomplete="email"
+                    />
+                  </label>
+
+                </div>
+
+                <p class="field-hint">
+                  Add your in-school Gmail to unlock classes. Teacher copies
+                  are routed automatically for homework now, so you do not need
+                  to add a teacher email here.
+                </p>
+
+                <div class="auth-actions">
+                  <button class="button" type="submit" data-auth-submit>
+                    Log In
+                  </button>
+                </div>
+
+                <p class="auth-message" data-auth-message aria-live="polite"></p>
+              </form>
+            </article>
+
+            <article class="access-card">
+              <p class="download-label">How It Works</p>
+              <h3>Student Guider sample classes have been removed.</h3>
+              <ul class="access-list">
+                <li>
+                  The in-school field is for the Gmail or email you use for
+                  classes at school.
+                </li>
+                <li>
+                  This demo loads classes from your connected school email
+                  after login, and you can still add homework or a manual class
+                  if needed.
+                </li>
+                <li>
+                  Homework teacher copies are routed automatically in Sent for
+                  the matching class.
+                </li>
+                <li>
+                  The App section also lets you install this same portal and
+                  download a backup of your saved data.
+                </li>
+              </ul>
+
+              <div class="access-tags">
+                <span class="track-badge track-badge-school">In School</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section feature-band">
+          <div class="section-heading">
+            <p class="eyebrow">Why This Setup</p>
+            <h2>One login, your school class system, and a homework list.</h2>
+          </div>
+
+          <div class="feature-band-grid">
+            <article>
+              <h3>Student-managed classes</h3>
+              <p>
+                The old Student Guider sample catalog is gone, so the schedule now
+                belongs to the logged-in user.
+              </p>
+            </article>
+            <article>
+              <h3>School-only access</h3>
+              <p>
+                The current session follows your in-school Gmail only, so every
+                class, homework item, and email record stays on one class
+                track.
+              </p>
+            </article>
+            <article>
+              <h3>Homework built in</h3>
+              <p>
+                Classes and homework live together, so assignments can stay tied
+                to the right track and due date.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="locked-callout" data-locked-callout>
+          <p class="download-label">Locked</p>
+          <h3>Classes, homework, and the library open after sign-in.</h3>
+          <p>
+            Use the login above with your in-school Gmail to continue.
+          </p>
+          <div class="auth-actions">
+            <a class="button" href="#auth">Open Login</a>
+            <button class="button button-secondary" type="button" data-install-app>
+              Download App
+            </button>
+          </div>
+          <p class="auth-message" data-install-message aria-live="polite">
+            If the app does not download automatically, use your browser menu and choose Add to Home Screen or Install App.
+          </p>
+        </section>
+
+        <div class="app-shell">
+          <aside class="app-sidebar">
+            <div class="app-sidebar-card">
+              <p class="download-label">Student Guider App</p>
+              <h2>Workspace</h2>
+              <p class="section-note">
+                Use the sidebar to move between classes, homework, emails, the app download area, and your library.
+              </p>
+
+              <nav class="app-sidebar-nav" aria-label="App sections">
+                <a class="app-sidebar-link is-active" href="#classes" data-sidebar-link="classes" data-protected-link>
+                  <strong>Classes</strong>
+                  <span>Open and manage sessions</span>
+                </a>
+                <a class="app-sidebar-link" href="#homework" data-sidebar-link="homework" data-protected-link>
+                  <strong>Homework</strong>
+                  <span>Track assignments</span>
+                </a>
+                <a class="app-sidebar-link" href="#emails" data-sidebar-link="emails" data-protected-link>
+                  <strong>Emails</strong>
+                  <span>Review categorized mail</span>
+                </a>
+                <a class="app-sidebar-link" href="#downloads" data-sidebar-link="downloads" data-protected-link>
+                  <strong>App</strong>
+                  <span>Install and download Student Guider</span>
+                </a>
+                <a class="app-sidebar-link" href="#library" data-sidebar-link="library" data-protected-link>
+                  <strong>Library</strong>
+                  <span>Browse class groups</span>
+                </a>
+              </nav>
+
+              <div class="app-sidebar-actions">
+                <a class="button button-quiet" href="#top">Back to Top</a>
+                <button
+                  class="button"
+                  type="button"
+                  data-auth-trigger
+                >
+                  Log In
+                </button>
+                <button
+                  class="button button-secondary"
+                  type="button"
+                  data-auth-signout
+                >
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          </aside>
+
+          <div class="app-content">
+        <section class="section classes-section" id="classes" data-auth-content data-app-section="classes">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Your Classes</p>
+              <h2>Your classes should appear here automatically from your connected school email.</h2>
+              <p class="section-note">
+                Your in-school Gmail loads classes automatically here, and your newest saved special links can be reused for them.
+              </p>
+            </div>
+
+            <div class="section-actions">
+              <button
+                class="button"
+                type="button"
+                data-refresh-classes
+              >
+                Refresh Classes
+              </button>
+
+              <button
+                class="button button-secondary"
+                type="button"
+                data-toggle-class-form
+              >
+                Add Special Link
+              </button>
+
+              <div class="filter-stack">
+                <div
+                  class="segmented-control"
+                  role="tablist"
+                  aria-label="Class track filters"
+                >
+                  <button
+                    class="track-segment is-active"
+                    data-track-filter="all"
+                    role="tab"
+                    aria-selected="true"
+                    type="button"
+                  >
+                    All Classes
+                  </button>
+                  <button
+                    class="track-segment"
+                    data-track-filter="school"
+                    role="tab"
+                    aria-selected="false"
+                    type="button"
+                  >
+                    In School
+                  </button>
+                </div>
+
+                <div
+                  class="segmented-control"
+                  role="tablist"
+                  aria-label="Class time filters"
+                >
+                  <button
+                    class="segment is-active"
+                    data-filter="all"
+                    role="tab"
+                    aria-selected="true"
+                    type="button"
+                  >
+                    All
+                  </button>
+                  <button
+                    class="segment"
+                    data-filter="day"
+                    role="tab"
+                    aria-selected="false"
+                    type="button"
+                  >
+                    Day
+                  </button>
+                  <button
+                    class="segment"
+                    data-filter="week"
+                    role="tab"
+                    aria-selected="false"
+                    type="button"
+                  >
+                    Week
+                  </button>
+                  <button
+                    class="segment"
+                    data-filter="month"
+                    role="tab"
+                    aria-selected="false"
+                    type="button"
+                  >
+                    Month
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="builder-layout">
+            <article class="builder-card is-hidden" id="class-builder" data-class-builder-card>
+              <p class="download-label">Special Class Link</p>
+              <h3>Save the newest class link you want Student Guider to open.</h3>
+              <p>
+                Your in-school Gmail still loads classes automatically in this
+                portal. Save a special link here when a class should launch
+                with your newest meeting link.
+              </p>
+
+              <form class="builder-form" id="class-form">
+                <label class="field">
+                  <span>Class Title</span>
+                  <input
+                    id="class-title"
+                    name="classTitle"
+                    type="text"
+                    placeholder="Example: Algebra Review"
+                    required
+                  />
+                </label>
+
+                <label class="field">
+                  <span>Description</span>
+                  <textarea
+                    id="class-description"
+                    name="classDescription"
+                    rows="4"
+                    placeholder="What is this class for?"
+                  ></textarea>
+                </label>
+
+                <label class="field">
+                  <span>Special Class Link</span>
+                  <input
+                    id="class-link"
+                    name="classLink"
+                    type="url"
+                    placeholder="Example: https://bambinos.live/your-class"
+                  />
+                </label>
+
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Track</span>
+                    <select id="class-track" name="classTrack">
+                      <option value="school">In School</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Fallback Time Window</span>
+                    <select id="class-window" name="classWindow">
+                      <option value="day">Day</option>
+                      <option value="week">Week</option>
+                      <option value="month">Month</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Start Date</span>
+                    <input id="class-date" name="classDate" type="date" />
+                  </label>
+
+                  <label class="field">
+                    <span>Start Time</span>
+                    <input id="class-time" name="classTime" type="time" />
+                  </label>
+                </div>
+
+                <p class="section-note">
+                  School classes follow the date and time you save here.
+                </p>
+
+                <div class="auth-actions">
+                  <button class="button" type="submit">Save Class</button>
+                </div>
+
+                <p class="auth-message" data-class-message aria-live="polite"></p>
+              </form>
+            </article>
+
+            <article class="builder-card">
+              <p class="download-label">Class Summary</p>
+              <h3>Your connected school email loads classes first.</h3>
+              <ul class="access-list">
+                <li>In-school Gmail loads in-school classes automatically.</li>
+                <li>Email-loaded classes reuse your newest saved special link when a matching link is available.</li>
+                <li>Use Refresh Classes if the list does not appear right away.</li>
+                <li>Scheduled classes show a countdown and can auto-open.</li>
+                <li>Everything saves in this browser using local storage.</li>
+              </ul>
+
+              <div class="access-tags">
+                <span class="track-badge track-badge-school" data-class-count-school>
+                  In School Pending
+                </span>
+              </div>
+            </article>
+          </div>
+
+          <div class="class-grid" id="class-grid"></div>
+          <article class="builder-card class-viewer is-hidden" data-class-viewer-card>
+            <p class="download-label">Opened Class</p>
+            <h3 data-class-viewer-title>Pick a class to open.</h3>
+            <p data-class-viewer-copy>
+              Open a class card to see the class details here.
+            </p>
+            <ul class="access-list class-viewer-list">
+              <li data-class-viewer-track>Track: -</li>
+              <li data-class-viewer-email>Opens with: -</li>
+              <li data-class-viewer-schedule>Schedule: -</li>
+              <li class="is-hidden" data-class-viewer-link>Special access: -</li>
+            </ul>
+            <div class="auth-actions class-viewer-actions">
+              <button
+                class="button is-hidden"
+                type="button"
+                data-class-viewer-special
+              >
+                Open Special Class Link
+              </button>
+              <button
+                class="button button-secondary"
+                type="button"
+                data-class-viewer-homework
+              >
+                Open Class Homework
+              </button>
+              <button
+                class="button button-quiet"
+                type="button"
+                data-class-viewer-close
+              >
+                Close Class
+              </button>
+            </div>
+          </article>
+          <p class="class-empty" data-class-empty>
+            This portal has not loaded classes from the connected school email yet.
+          </p>
+        </section>
+
+        <section class="section homework-section" id="homework" data-auth-content data-app-section="homework">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Homework</p>
+              <h2>Access homework from your classes.</h2>
+            </div>
+
+            <div class="section-actions">
+              <p class="section-note" data-homework-context>
+                Showing all homework you can access.
+              </p>
+              <div class="toolbar-actions">
+                <button
+                  class="button button-secondary is-hidden"
+                  type="button"
+                  data-clear-homework-filter
+                >
+                  Show All Homework
+                </button>
+                <button
+                  class="button"
+                  type="button"
+                  data-toggle-homework-form
+                >
+                  Add Homework
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="homework-grid" id="homework-grid"></div>
+          <p class="class-empty" data-homework-empty>
+            No homework added yet. Use Add Homework to create your first
+            assignment.
+          </p>
+
+          <div class="builder-layout is-hidden" data-homework-builder-card>
+            <article class="builder-card" id="homework-builder">
+              <p class="download-label">Add Homework</p>
+              <h3>Create homework only when you need to.</h3>
+
+              <form class="builder-form" id="homework-form">
+                <label class="field">
+                  <span>Homework Title</span>
+                  <input
+                    id="homework-title"
+                    name="homeworkTitle"
+                    type="text"
+                    placeholder="Example: Finish chapter questions"
+                    required
+                  />
+                </label>
+
+                <div class="form-grid form-grid-wide">
+                  <label class="field">
+                    <span>Related Class</span>
+                    <select id="homework-class" name="homeworkClass">
+                      <option value="">General homework</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Track</span>
+                    <select id="homework-track" name="homeworkTrack">
+                      <option value="school">In School</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Due Date</span>
+                    <input id="homework-due" name="homeworkDue" type="date" />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Notes</span>
+                  <textarea
+                    id="homework-notes"
+                    name="homeworkNotes"
+                    rows="4"
+                    placeholder="What needs to get done?"
+                  ></textarea>
+                </label>
+
+                <div class="auth-actions">
+                  <button class="button" type="submit">Save Homework</button>
+                </div>
+
+                <p
+                  class="auth-message"
+                  data-homework-message
+                  aria-live="polite"
+                ></p>
+              </form>
+            </article>
+
+            <article class="builder-card">
+              <p class="download-label">Homework Rules</p>
+              <h3>Assignments stay with your own classes now.</h3>
+              <ul class="access-list">
+                <li>Open homework from a class card to access its assignments.</li>
+                <li>Pick a class to connect homework automatically.</li>
+                <li>Use General homework if it does not belong to one class.</li>
+                <li>Homework sends a teacher copy into Sent automatically for the matching class.</li>
+                <li>Homework saves in this browser with your class list.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section emails-section" id="emails" data-auth-content data-app-section="emails">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Emails</p>
+              <h2>Send and collect categorized emails.</h2>
+            </div>
+
+            <div class="section-actions">
+              <p class="section-note" data-email-context>
+                Showing all saved emails.
+              </p>
+              <div class="filter-stack">
+                <div
+                  class="segmented-control"
+                  role="tablist"
+                  aria-label="Email mailbox filters"
+                >
+                  <button
+                    class="segment is-active"
+                    data-email-box="all"
+                    role="tab"
+                    aria-selected="true"
+                    type="button"
+                  >
+                    All
+                  </button>
+                  <button
+                    class="segment"
+                    data-email-box="collected"
+                    role="tab"
+                    aria-selected="false"
+                    type="button"
+                  >
+                    Collected
+                  </button>
+                </div>
+
+                <label class="field email-filter-field">
+                  <span>Category</span>
+                  <select data-email-category-filter>
+                    <option value="all">All Categories</option>
+                    <option value="school">School</option>
+                    <option value="homework">Homework</option>
+                    <option value="classes">Classes</option>
+                    <option value="family">Family</option>
+                    <option value="personal">Personal</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="homework-grid email-grid" id="email-grid"></div>
+          <p class="class-empty" data-email-empty>
+            No emails saved yet. Use the form below to collect one.
+          </p>
+
+          <div class="builder-layout">
+            <article class="builder-card" id="email-builder">
+              <p class="download-label">Add Email</p>
+              <h3>Add a collected email manually.</h3>
+
+              <form class="builder-form" id="email-form">
+                <div class="form-grid form-grid-wide">
+                  <label class="field">
+                    <span>Email Path</span>
+                    <select id="email-track" name="emailTrack">
+                      <option value="school">In School</option>
+                    </select>
+                  </label>
+
+                  <label class="field">
+                    <span>Category</span>
+                    <select id="email-category" name="emailCategory">
+                      <option value="school">School</option>
+                      <option value="homework">Homework</option>
+                      <option value="classes">Classes</option>
+                      <option value="family">Family</option>
+                      <option value="personal">Personal</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </label>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Other Email</span>
+                    <input
+                      id="email-contact"
+                      name="emailContact"
+                      type="email"
+                      placeholder="example@gmail.com"
+                    />
+                  </label>
+
+                  <label class="field">
+                    <span>Subject</span>
+                    <input
+                      id="email-subject"
+                      name="emailSubject"
+                      type="text"
+                      placeholder="Example: Assignment update"
+                    />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span>Message</span>
+                  <textarea
+                    id="email-body"
+                    name="emailBody"
+                    rows="5"
+                    placeholder="Write the email here."
+                  ></textarea>
+                </label>
+
+                <div class="auth-actions">
+                  <button class="button" type="submit">Save Email</button>
+                </div>
+
+                <p
+                  class="auth-message"
+                  data-email-message
+                  aria-live="polite"
+                ></p>
+              </form>
+            </article>
+
+            <article class="builder-card">
+              <p class="download-label">Email Rules</p>
+              <h3>Keep email records by category.</h3>
+              <ul class="access-list">
+                <li>Collected emails can also appear automatically from classes and homework saved in this portal.</li>
+                <li>Homework can auto-send a teacher copy without asking for a teacher email first.</li>
+                <li>Collect Email manually saves a received message in Collected for your school class track.</li>
+                <li>Categories separate school, homework, class, family, personal, and other email.</li>
+                <li>These email records stay in this browser only. They are not real delivered emails.</li>
+              </ul>
+
+              <div class="access-tags">
+                <span class="track-badge track-badge-school" data-email-count-collected>
+                  0 Collected
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section
+          class="section download-section"
+          id="downloads"
+          data-auth-content
+          data-app-section="downloads"
+        >
+          <div class="section-heading">
+            <p class="eyebrow">App Download</p>
+            <h2>Install this exact Student Guider portal as an app.</h2>
+            <p class="section-text">
+              Student Guider now runs as the same portal in the browser and as an
+              installable app. Use this area to install it, download the app
+              manifest, and export a backup of your saved portal data.
+            </p>
+          </div>
+
+          <div class="download-layout">
+            <article class="download-highlight">
+              <p class="download-label">Install Student Guider</p>
+              <h3>Open the same workspace as a standalone app.</h3>
+              <p>
+                Install Student Guider to get the exact same classes, homework,
+                emails, and library in an app-style window. After that, you can
+                also download a backup of everything saved in this browser.
+              </p>
+
+              <div class="access-tags">
+                <span class="track-badge track-badge-school" data-install-status>
+                  Checking app install status
+                </span>
+                <span class="track-badge track-badge-school" data-offline-status>
+                  Preparing offline support
+                </span>
+              </div>
+
+              <div class="download-actions">
+                <button class="button" type="button" data-install-app>
+                  Download App
+                </button>
+                <a
+                  class="button button-secondary"
+                  href="manifest.webmanifest?v=20250214zz-shellrefresh"
+                  download="classguider.webmanifest"
+                >
+                  Download Manifest
+                </a>
+                <a
+                  class="button button-secondary"
+                  href="downloads/studentway-app-install-guide.txt"
+                  download
+                >
+                  Download Install Guide
+                </a>
+                <button class="button button-quiet" type="button" data-download-backup>
+                  Download Portal Backup
+                </button>
+              </div>
+
+              <p class="section-note" data-install-copy>
+                Use Install Student Guider App to open this exact portal in app mode.
+              </p>
+              <p class="auth-message" data-download-message aria-live="polite"></p>
+            </article>
+
+            <div class="download-list">
+              <article class="download-item">
+                <div>
+                  <p>App mode</p>
+                  <span data-install-mode>Browser mode</span>
+                </div>
+              </article>
+
+              <article class="download-item">
+                <div>
+                  <p>Offline support</p>
+                  <span data-offline-copy>Student Guider is preparing offline files for this device.</span>
+                </div>
+              </article>
+
+              <article class="download-item">
+                <div>
+                  <p>Portal backup</p>
+                  <span data-download-last-export>No backup exported yet.</span>
+                </div>
+              </article>
+
+              <article class="download-item">
+                <div>
+                  <p>Saved classes</p>
+                  <span data-file-class-count>0 classes loaded</span>
+                </div>
+              </article>
+
+              <article class="download-item">
+                <div>
+                  <p>Saved homework</p>
+                  <span data-file-homework-count>0 assignments added</span>
+                </div>
+              </article>
+
+              <article class="download-item">
+                <div>
+                  <p>Saved emails</p>
+                  <span data-file-email-count>0 emails visible</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section library-section" id="library" data-auth-content data-app-section="library">
+          <div class="section-heading section-heading-row">
+            <div>
+              <p class="eyebrow">Class Library</p>
+              <h2>Everything grouped by the classes you add.</h2>
+            </div>
+            <a class="button button-quiet" href="#top">Back to top</a>
+          </div>
+
+          <div class="library-grid">
+            <article class="library-card">
+              <p class="download-label">In-School Gmail</p>
+              <h3>In School</h3>
+              <ul data-library-list="school"></ul>
+              <p class="library-empty" data-library-empty="school">
+                No in-school classes have been loaded into this portal yet.
+              </p>
+            </article>
+
+            <article class="library-card">
+              <p class="download-label">Current Session</p>
+              <h3 data-library-session-title>No active session</h3>
+              <ul>
+                <li data-library-session-copy>
+                  Log in to open your saved class track.
+                </li>
+                <li data-library-track-copy>
+                  Add your in-school Gmail to load your classes.
+                </li>
+                <li data-library-homework-copy>
+                  Homework counts will appear here after you add assignments.
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js?v=20250214zz-shellrefresh"></script>
+  </body>
+</html>
